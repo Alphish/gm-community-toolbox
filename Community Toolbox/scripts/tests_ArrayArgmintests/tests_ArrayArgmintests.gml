@@ -1,0 +1,116 @@
+function ArrayArgminTests(_run, _method) : VerrificMethodTest(_run, _method) constructor {
+    static test_subject = "array_argmin";
+    
+    // testing for especially large arrays,
+    // because original script_execute_ext(...) implementation crashed on stack overflow with ~60k items,
+    static array_with_100k_items = array_create_ext(100_000, function(i) { return string_format(i, 1, 0); });
+    
+    static should_handle_empty_array = function() {
+        given_array([]);
+        when_array_argmin_runs();
+        then_result().should_be(-1);
+    }
+    
+    static should_handle_one_entry_array = function() {
+        given_array(["7"]);
+        when_array_argmin_runs();
+        then_result().should_be(0); //"7"
+    }
+    
+    static should_handle_multi_entry_array = function() {
+        given_array(["7", "-5", "10", "0"]);
+        when_array_argmin_runs();
+        then_result().should_be(1); //"-5"
+    }
+    
+    static should_handle_large_array = function() {
+        given_array(array_with_100k_items);
+        when_array_argmin_runs();
+        then_result().should_be(0); //"0"
+    }
+    
+    static should_handle_offset_only = function() {
+        given_array(["1", "3", "2", "6", "4", "5"]);
+        given_offset(3); // should take ["6", "4", "5"]
+        when_array_argmin_runs();
+        then_result().should_be(4); //"4"
+    }
+    
+    static should_handle_positive_offset_and_length = function() {
+        given_array(["1", "6", "2", "7", "3", "8", "4", "9", "5", "0"]);
+        given_offset_and_length(3, 4); // should take ["7", "3", "8", "4"]
+        when_array_argmin_runs();
+        then_result().should_be(4); //"3"
+    }
+    
+    static should_handle_negative_offset = function() {
+        given_array(["1", "6", "2", "7", "3", "8", "4", "9", "5", "0"]);
+        given_offset_and_length(-5, 3); // should take ["8", "4", "9"]
+        when_array_argmin_runs();
+        then_result().should_be(6); //"4"
+    }
+    
+    static should_handle_negative_length = function() {
+        given_array(["1", "6", "2", "7", "3", "8", "4", "9", "5", "0"]);
+        given_offset_and_length(5, -3); // should take ["8", "3", "7"]
+        when_array_argmin_runs();
+        then_result().should_be(4); //"3"
+    }
+    
+    static should_handle_large_subsection = function() {
+        given_array(array_with_100k_items);
+        given_offset_and_length(20_000, 70_000); // should take [20000, 20001, ..., 89998, 89999]
+        when_array_argmin_runs();
+        then_result().should_be(20_000); //"20000"
+    }
+    
+    static should_handle_overshooting = function() {
+        given_array(["1", "6", "2", "7", "3", "8", "4", "9", "5", "0"]);
+        given_offset_and_length(7, 5); // should take [9, 5, 0]
+        when_array_argmin_runs();
+        then_result().should_be(9); //"0"
+    }
+    
+    static should_handle_large_array_overshooting = function() {
+        given_array(array_with_100k_items);
+        given_offset_and_length(90_000, 20_000); // should take [90000, 90001, ..., 99998, 99999]
+        when_array_argmin_runs();
+        then_result().should_be(90_000); //"90000"
+    }
+    
+    // -----
+    // Setup
+    // -----
+    
+    array = [];
+    offset = undefined;
+    length = undefined;
+    result = "";
+    
+    static given_array = function(_array) {
+        array = _array;
+    }
+    
+    static given_offset = function(_offset) {
+        offset = _offset;
+        length = undefined;
+    }
+    
+    static given_offset_and_length = function(_offset, _length) {
+        offset = _offset;
+        length = _length;
+    }
+    
+    static when_array_argmin_runs = function() {
+        if (is_undefined(offset))
+            result = array_argmin(array, function(v) { return real(v); });
+        else if (is_undefined(length))
+            result = array_argmin(array, function(v) { return real(v); }, offset);
+        else
+            result = array_argmin(array, function(v) { return real(v); }, offset, length);
+    }
+    
+    static then_result = function() {
+        return new VerrificNumericAssertion(test_asserter, result);
+    }
+}

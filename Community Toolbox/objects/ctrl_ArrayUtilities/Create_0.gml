@@ -16,8 +16,16 @@ get_array_max = function() {
     return array_max(the_array, the_array_offset, the_array_length);
 }
 
+get_array_max_by = function() {
+    return array_max_by(the_array, function(v) { return abs(v); }, the_array_offset, the_array_length);
+}
+
 get_array_min = function() {
     return array_min(the_array, the_array_offset, the_array_length);
+}
+
+get_array_min_by = function() {
+    return array_min_by(the_array, function(v) { return abs(v); }, the_array_offset, the_array_length);
 }
 
 get_array_median = function() {

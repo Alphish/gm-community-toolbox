@@ -18,6 +18,11 @@ Below is the releases history, with detailed information about specific function
     - [array_find_item](Reference/Functions/array_find_item.md) - Created a function to find the first array item meeting a condition.
     - [array_clone](Reference/Functions/array_clone.md) - Created a function to make a shallow or deep clone of a given array.
     - [array_delete_item](Reference/Functions/array_delete_item.md) - Created a function to remove the first occurrence of an item in an array.
+- **Array utilities: Number array statistics**
+    - [array_argmax](Reference/Functions/array_argmax.md) - Added functions for calculating maximums and minimums in arrays by function value.
+    - [array_argmin](Reference/Functions/array_argmin.md) - Added functions for calculating maximums and minimums in arrays by function value.
+    - [array_max_by](Reference/Functions/array_max_by.md) - Added functions for calculating maximums and minimums in arrays by function value.
+    - [array_min_by](Reference/Functions/array_min_by.md) - Added functions for calculating maximums and minimums in arrays by function value.
 - **Struct utilities**
     - [is_nonempty_struct](Reference/Functions/is_nonempty_struct.md) - Created a function to check if a value is a struct that's not empty.
     - [struct_clone](Reference/Functions/struct_clone.md) - Created a function to make a shallow or deep clone of a given struct.

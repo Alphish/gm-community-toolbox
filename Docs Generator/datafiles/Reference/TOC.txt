@@ -28,8 +28,12 @@
         @func <array_delete_item>
         @func <array_clear>
     @region <Array:Array-wide maths> ArrayUtils_Maths
+        @func <array_argmax>
+        @func <array_argmin>
         @func <array_max>
+        @func <array_max_by>
         @func <array_min>
+        @func <array_min_by>
         @func <array_median>
         @func <array_mean>
         @func <array_sum>

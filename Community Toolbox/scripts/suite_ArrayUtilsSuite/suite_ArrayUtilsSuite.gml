@@ -1,6 +1,8 @@
 function ArrayUtilsSuite() : VerrificSuiteGroup("Array utilities tests") constructor {
     array_foreach([
         IsNonemptyArrayTests,
+        ArrayArgmaxTests,
+        ArrayArgminTests,
         ArrayEmptyTests,
         ArrayFindItemTests,
         ArrayCloneTests,
@@ -8,7 +10,9 @@ function ArrayUtilsSuite() : VerrificSuiteGroup("Array utilities tests") constru
         ArrayInsertExtTests,
         ArrayDeleteItemTests,
         ArrayClearTests,
+        ArrayMaxByTests,
         ArrayMaxTests,
+        ArrayMinByTests,
         ArrayMinTests,
         ArrayMeanTests,
         ArrayMedianTests,
