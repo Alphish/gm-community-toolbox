@@ -394,4 +394,118 @@ function array_pop_random(_array, _offset = 0, _length = undefined) {
     return _element;
 }
 
+/// @func array_argmin(array, func, [offset], [length])
+/// @url http://github.com/Alphish/gm-community-toolbox/blob/main/Docs/Reference/Functions/array_argmin.md
+/// @desc Find the array index whose value is the smallest when passed to the given function.
+/// @arg {Array<Any*>} array    The input array.
+/// @arg {Function} func        The function to apply to each array element.
+/// @arg {Real} [offset]        The starting index of the subsection (for a negative offset, it will count from array end).
+/// @arg {Real} [length]        The length of the subsection (for a negative length, it will count backwards from the offset position).
+/// @returns {Real}             The index giving the smallest value, or -1 if the input array is empty.
+function array_argmin(_array, _func, _offset = 0, _length = undefined) {
+    // resolving the offset and length
+    var _arrlength = array_length(_array);
+    _length ??= _arrlength;
+    
+    if (_offset < 0)
+        _offset = max(_arrlength + _offset, 0);
+    
+    if (_length < 0) {
+        _length = min(_offset + 1, -_length);
+        _offset -= _length - 1;
+    }
+    
+    _length = min(_arrlength - _offset, _length);
+    if (_length <= 0)
+        return -1;
+
+    // Start at beginning
+    var _argmin = _offset;
+    var _valmin = _func(_array[_argmin]);
+
+    // Loop through body for smaller value
+    var i = _offset+1;
+    repeat (_length-1) {
+        var _val = _func(_array[i]);
+        if (_val < _valmin) {
+            _argmin = i;
+            _valmin = _val;
+        }
+        ++i;
+    }
+
+    // Return the index giving the smallest value
+    return _argmin;
+}
+
+/// @func array_min_by(array, func, [offset], [length])
+/// @url http://github.com/Alphish/gm-community-toolbox/blob/main/Docs/Reference/Functions/array_min_by.md
+/// @desc Finds the array element that gives the smallest value when passed to the given function.
+/// @arg {Array<Any*>} array    The input array.
+/// @arg {Function} func        The function to apply to each array element.
+/// @arg {Real} [offset]        The starting index of the subsection (for a negative offset, it will count from array end).
+/// @arg {Real} [length]        The length of the subsection (for a negative length, it will count backwards from the offset position).
+/// @returns {Any*,Undefined}   The array element giving the smallest value, or undefined if the input array is empty.
+function array_min_by(_array, _func, _offset = 0, _length = undefined) {
+    var _argmin = array_argmin(_array, _func, _offset, _length);
+    return (_argmin < 0) ? undefined : _array[_argmin];
+}
+
+/// @func array_argmax(array, func, [offset], [length])
+/// @url http://github.com/Alphish/gm-community-toolbox/blob/main/Docs/Reference/Functions/array_argmax.md
+/// @desc Finds the array index whose value is the largest when passed to the given function.
+/// @arg {Array<Any*>} array    The input array.
+/// @arg {Function} func        The function to apply to each array element.
+/// @arg {Real} [offset]        The starting index of the subsection (for a negative offset, it will count from array end).
+/// @arg {Real} [length]        The length of the subsection (for a negative length, it will count backwards from the offset position).
+/// @returns {Real}             The index giving the largest value, or -1 if the input array is empty.
+function array_argmax(_array, _func, _offset = 0, _length = undefined) {
+    // resolving the offset and length
+    var _arrlength = array_length(_array);
+    _length ??= _arrlength;
+    
+    if (_offset < 0)
+        _offset = max(_arrlength + _offset, 0);
+    
+    if (_length < 0) {
+        _length = min(_offset + 1, -_length);
+        _offset -= _length - 1;
+    }
+    
+    _length = min(_arrlength - _offset, _length);
+    if (_length <= 0)
+        return -1;
+
+    // Start by assuming the first element gives the largest value
+    var _argmax = _offset;
+    var _valmax = _func(_array[_argmax]);
+
+    // Loop through body for larger value
+    var i = _offset+1;
+    repeat (_length-1) {
+        var _val = _func(_array[i]);
+        if (_val > _valmax) {
+            _argmax = i;
+            _valmax = _val;
+        }
+        ++i;
+    }
+
+    // Return the index that gave the largest value
+    return _argmax;
+}
+
+/// @func array_max_by(array, func, [offset], [length])
+/// @url http://github.com/Alphish/gm-community-toolbox/blob/main/Docs/Reference/Functions/array_max_by.md
+/// @desc Finds the array element that gives the largest value when passed to the given function.
+/// @arg {Array<Any*>} array    The input array.
+/// @arg {Function} func        The function to apply to each array element.
+/// @arg {Real} [offset]        The starting index of the subsection (for a negative offset, it will count from array end).
+/// @arg {Real} [length]        The length of the subsection (for a negative length, it will count backwards from the offset position).
+/// @returns {Any*,Undefined}   The array element giving the largest value, or undefined if the input array is empty.
+function array_max_by(_array, _func, _offset = 0, _length = undefined) {
+    var _argmax = array_argmax(_array, _func, _offset, _length);
+    return (_argmax < 0) ? undefined : _array[_argmax];
+}
+
 #endregion
