@@ -2,16 +2,16 @@
 
 # array_argmin
 
-[Go to source](/Community%20Toolbox/scripts/utils_CommunityToolboxArray/utils_CommunityToolboxArray.gml#L397)
+[Go to source](/Community%20Toolbox/scripts/utils_CommunityToolboxArray/utils_CommunityToolboxArray.gml#L340)
 
-Returns the index position whose value is the lowest when passed to the given function, from the array or its subsection. If the array/subsection is empty, -1 is returned.
+Find the array index whose value is the smallest when passed to the given function.
 
 ###### Arguments
 
 | Argument | Type | Usage | Description |
 |:---:|:---:|:---:|:---|
-| **array** | **`Array<Any*>`** | **Required** | The array to get the minimum value of. |
-| **func** | **`Function`** | **Required** | The function to apply to each value. |
+| **array** | **`Array<Any*>`** | **Required** | The input array. |
+| **func** | **`Function`** | **Required** | The function to apply to each array element. |
 | **offset** | **`Real`** | Default: `0` | The starting index of the subsection (for a negative offset, it will count from array end). |
 | **length** | **`Real`** | Default: `undefined` | The length of the subsection (for a negative length, it will count backwards from the offset position). |
 
@@ -32,3 +32,6 @@ var _min_level_hero_pos = array_argmin(_levels, function(_char) { return _char.l
 show_debug_message(_min_level_hero_pos);
 ```
 
+### Update history
+
+- **24.11.0** - Added functions for calculating maximums and minimums in arrays by function value.

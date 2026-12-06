@@ -329,71 +329,6 @@ function array_sum(_array, _offset = 0, _length = undefined) {
     }
 }
 
-#endregion
-
-#region Random elements
-
-/// @func array_get_random(array,[offset],[length])
-/// @url http://github.com/Alphish/gm-community-toolbox/blob/main/Docs/Reference/Functions/array_get_random.md
-/// @desc Returns a random element from the array or its subsection. If the array/subsection is empty, undefined is returned.
-/// @arg {Array} array          The array to get the random element from.
-/// @arg {Real} [offset]        The starting index of the subsection (for a negative offset, it will count from array end).
-/// @arg {Real} [length]        The length of the subsection (for a negative length, it will count backwards from the offset position).
-/// @returns {Any}
-function array_get_random(_array, _offset = 0, _length = undefined) {
-    // resolving the offset and length
-    var _arrlength = array_length(_array);
-    _length ??= _arrlength;
-    
-    if (_offset < 0)
-        _offset = max(_arrlength + _offset, 0);
-    
-    if (_length < 0) {
-        _length = min(_offset + 1, -_length);
-        _offset -= _length - 1;
-    }
-    
-    _length = min(_arrlength - _offset, _length);
-    if (_length <= 0)
-        return undefined;
-    
-    // getting the random value
-    var _index = irandom_range(_offset, _offset + _length - 1);
-    return _array[_index];
-}
-
-
-/// @func array_pop_random(array,[offset],[length])
-/// @url http://github.com/Alphish/gm-community-toolbox/blob/main/Docs/Reference/Functions/array_pop_random.md
-/// @desc Pops a random element from the array or its subsection. If the array/subsection is empty, undefined is returned.
-/// @arg {Array} array          The array to pop the random element from.
-/// @arg {Real} [offset]        The starting index of the subsection (for a negative offset, it will count from array end).
-/// @arg {Real} [length]        The length of the subsection (for a negative length, it will count backwards from the offset position).
-/// @returns {Any}
-function array_pop_random(_array, _offset = 0, _length = undefined) {
-    // resolving the offset and length
-    var _arrlength = array_length(_array);
-    _length ??= _arrlength;
-    
-    if (_offset < 0)
-        _offset = max(_arrlength + _offset, 0);
-    
-    if (_length < 0) {
-        _length = min(_offset + 1, -_length);
-        _offset -= _length - 1;
-    }
-    
-    _length = min(_arrlength - _offset, _length);
-    if (_length <= 0)
-        return undefined;
-    
-    // popping the value
-    var _index = irandom_range(_offset, _offset + _length - 1);
-    var _element = _array[_index];
-    array_delete(_array, _index, 1);
-    return _element;
-}
-
 /// @func array_argmin(array, func, [offset], [length])
 /// @url http://github.com/Alphish/gm-community-toolbox/blob/main/Docs/Reference/Functions/array_argmin.md
 /// @desc Find the array index whose value is the smallest when passed to the given function.
@@ -506,6 +441,71 @@ function array_argmax(_array, _func, _offset = 0, _length = undefined) {
 function array_max_by(_array, _func, _offset = 0, _length = undefined) {
     var _argmax = array_argmax(_array, _func, _offset, _length);
     return (_argmax < 0) ? undefined : _array[_argmax];
+}
+
+#endregion
+
+#region Random elements
+
+/// @func array_get_random(array,[offset],[length])
+/// @url http://github.com/Alphish/gm-community-toolbox/blob/main/Docs/Reference/Functions/array_get_random.md
+/// @desc Returns a random element from the array or its subsection. If the array/subsection is empty, undefined is returned.
+/// @arg {Array} array          The array to get the random element from.
+/// @arg {Real} [offset]        The starting index of the subsection (for a negative offset, it will count from array end).
+/// @arg {Real} [length]        The length of the subsection (for a negative length, it will count backwards from the offset position).
+/// @returns {Any}
+function array_get_random(_array, _offset = 0, _length = undefined) {
+    // resolving the offset and length
+    var _arrlength = array_length(_array);
+    _length ??= _arrlength;
+    
+    if (_offset < 0)
+        _offset = max(_arrlength + _offset, 0);
+    
+    if (_length < 0) {
+        _length = min(_offset + 1, -_length);
+        _offset -= _length - 1;
+    }
+    
+    _length = min(_arrlength - _offset, _length);
+    if (_length <= 0)
+        return undefined;
+    
+    // getting the random value
+    var _index = irandom_range(_offset, _offset + _length - 1);
+    return _array[_index];
+}
+
+
+/// @func array_pop_random(array,[offset],[length])
+/// @url http://github.com/Alphish/gm-community-toolbox/blob/main/Docs/Reference/Functions/array_pop_random.md
+/// @desc Pops a random element from the array or its subsection. If the array/subsection is empty, undefined is returned.
+/// @arg {Array} array          The array to pop the random element from.
+/// @arg {Real} [offset]        The starting index of the subsection (for a negative offset, it will count from array end).
+/// @arg {Real} [length]        The length of the subsection (for a negative length, it will count backwards from the offset position).
+/// @returns {Any}
+function array_pop_random(_array, _offset = 0, _length = undefined) {
+    // resolving the offset and length
+    var _arrlength = array_length(_array);
+    _length ??= _arrlength;
+    
+    if (_offset < 0)
+        _offset = max(_arrlength + _offset, 0);
+    
+    if (_length < 0) {
+        _length = min(_offset + 1, -_length);
+        _offset -= _length - 1;
+    }
+    
+    _length = min(_arrlength - _offset, _length);
+    if (_length <= 0)
+        return undefined;
+    
+    // popping the value
+    var _index = irandom_range(_offset, _offset + _length - 1);
+    var _element = _array[_index];
+    array_delete(_array, _index, 1);
+    return _element;
 }
 
 #endregion
